@@ -1,0 +1,9 @@
+dotenv
+earthengine-api
+geemap
+geopandas
+ipython
+ipywidgets
+pandas
+requests
+shapely
