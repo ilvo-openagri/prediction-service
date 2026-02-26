@@ -1,53 +1,13 @@
-# Standard library imports
-from dataclasses import dataclass
+"""Module to handle parcel data loading, spatial indexing, and nearest-neighbor search."""
 
 # Third-party imports
 from shapely.geometry import Point
 from shapely.geometry.polygon import Polygon
 from shapely.strtree import STRtree
 import geopandas as gpd
-import pandas as pd
 
-
-@dataclass
-class Parcel:
-    """Data class to represent a parcel with geometry and attributes."""
-
-    geometry_wgs: Polygon
-    geometry_metric: Polygon
-    oidn: int
-    uidn: int
-    alvid: int
-    hfdtlt: int
-    lblhfdtlt: str
-    gewasgroep: str
-    pm: int
-    lblpm: str
-    lengte: float
-    oppervl: float
-
-    @classmethod
-    def from_series(cls, row: "pd.Series") -> "Parcel":
-        """Factory method to create a Parcel instance from a pandas Series (row of GeoDataFrame).
-        Args:
-            row (pd.Series): A row from a GeoDataFrame containing parcel data.
-        Returns:
-            Parcel: An instance of the Parcel class populated with data from the row.
-        """
-        return cls(
-            geometry_wgs=row.geometry,
-            geometry_metric=row.geometry,
-            oidn=row.OIDN,
-            uidn=row.UIDN,
-            alvid=row.ALVID,
-            hfdtlt=row.HFDTLT,
-            lblhfdtlt=row.LBLHFDTLT,
-            gewasgroep=row.GEWASGROEP,
-            pm=row.PM,
-            lblpm=row.LBLPM,
-            lengte=row.LENGTE,
-            oppervl=row.OPPERVL,
-        )
+# Local imports
+from structures.parcel import Parcel, ParcelGeometry
 
 
 class ParcelFinderEngine:
@@ -66,10 +26,11 @@ class ParcelFinderEngine:
         self._gdf_wgs = self._gdf_base.to_crs(epsg=4326)  # WGS84 for map visualization
 
         # Build spatial index (very fast queries)
-        tree = STRtree(self._gdf_metric.geometry)
-        geom_to_index = {
-            id(geom): i for i, geom in enumerate(self._gdf_metric.geometry)
-        }
+        if False:  # pylint: disable=using-constant-test
+            _tree = STRtree(self._gdf_metric.geometry)
+            _geom_to_index = {
+                id(geom): i for i, geom in enumerate(self._gdf_metric.geometry)
+            }
 
         # Build reliable spatial index (NOT Shapely STRtree)
         self._spatial_index = self._gdf_metric.sindex
@@ -127,9 +88,19 @@ class ParcelFinderEngine:
             Parcel: Full parcel record with geometry and attributes.
         """
         parcel = Parcel.from_series(self._gdf_metric.iloc[index])
-        parcel.geometry_wgs = self._gdf_wgs.geometry.iloc[index]  # type: ignore
-        parcel.geometry_metric = self._gdf_wgs.geometry.iloc[index]  # type: ignore
         return parcel
+
+    def get_parcel_geometry_by_index(self, index: int) -> ParcelGeometry:
+        """Get the geometry of a parcel by its index in both WGS84 and metric coordinate systems.
+        Args:
+            index (int): Index of the parcel.
+        Returns:
+            ParcelGeometry: Geometry of the parcel in both coordinate systems.
+        """
+        return ParcelGeometry(
+            geometry_wgs=self._gdf_wgs.geometry.iloc[index],  # type: ignore
+            geometry_metric=self._gdf_metric.geometry.iloc[index],  # type: ignore
+        )
 
     def get_surrounding_parcels(
         self, index: int, parcel_filter: dict, radius: int = 1000

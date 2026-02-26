@@ -2,14 +2,18 @@
 
 # Standard library imports
 import datetime
-import ee
 import logging
 
-from apis.rmi import RmiApi
-from engines.parcels import Parcel
+# Third-party imports
+import ee
+
+# Local imports
+from remoteapis.rmi import RmiApi
+from engines.parcels import ParcelGeometry
 
 
 class ColoradoBeetleEngine:
+    """Engine to calculate Colorado Beetle emergence dates based on soil temperature and GDD."""
 
     def __init__(
         self,
@@ -69,16 +73,18 @@ class ColoradoBeetleEngine:
             {"mean_temp_K": mean_temp, "date": img.date().format("YYYY-MM-dd")}
         )
 
-    def calculate_historic_emergence(self, parcel: Parcel, year: int) -> str:
+    def calculate_historic_emergence(
+        self, parcel_geometry: ParcelGeometry, year: int
+    ) -> str:
         """Placeholder method to perform Colorado Beetle related calculations.
         Args:
-            parcel (Parcel): The parcel for which to perform the calculation.
+            parcel_geometry (ParcelGeometry): The geometry of the parcel for which to perform the calculation.
             year (int): The year for which to perform the calculation.
         Returns:
             str: A string representing the emergence date or a message if not found.
         """
         # Earth Engine geometry for extraction
-        centroid = parcel.geometry_wgs.centroid
+        centroid = parcel_geometry.geometry_wgs.centroid
         lon = centroid.x
         lat = centroid.y
         aoi = ee.Geometry.Point([lon, lat])

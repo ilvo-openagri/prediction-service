@@ -1,5 +1,6 @@
 dotenv
 earthengine-api
+fastapi
 geemap
 geopandas
 ipython
@@ -7,3 +8,4 @@ ipywidgets
 pandas
 requests
 shapely
+uvicorn
