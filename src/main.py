@@ -11,7 +11,7 @@ import uvicorn
 # Local imports
 from engines.parcels import ParcelFinderEngine
 from engines.coloradobeetle import ColoradoBeetleEngine
-from localapi.http import HttpApi
+from localapi.httpapi import HttpApi
 from structures.emergence import HistoricEmergence
 
 
