@@ -12,3 +12,10 @@ class HistoricEmergence(BaseModel):
 
     emergence_date: str
     surrounding_parcels: list[Parcel]
+
+
+class Emergence(BaseModel):
+    """Historic emergence model."""
+
+    emergence_date: str
+    surrounding_parcels: list[Parcel]

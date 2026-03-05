@@ -5,7 +5,11 @@ geemap
 geopandas
 ipython
 ipywidgets
+numpy
+openmeteo-requests
 pandas
 requests
+requests-cache
+retry-requests
 shapely
 uvicorn

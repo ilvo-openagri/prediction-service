@@ -12,7 +12,7 @@ import uvicorn
 from engines.parcels import ParcelFinderEngine
 from engines.coloradobeetle import ColoradoBeetleEngine
 from localapi.httpapi import HttpApi
-from structures.emergence import HistoricEmergence
+from structures.emergence import HistoricEmergence, Emergence
 
 
 class PredictionApi(HttpApi):
@@ -45,6 +45,12 @@ class PredictionApi(HttpApi):
                 "method": "GET",
                 "path": "/api/v1/{species}/emergence/historic",
                 "response_model": HistoricEmergence,
+            },
+            {
+                "function": self._get_future_emergence,
+                "method": "GET",
+                "path": "/api/v1/{species}/emergence/",
+                "response_model": Emergence,
             },
         ]
 
@@ -102,6 +108,29 @@ class PredictionApi(HttpApi):
             year=year,
         )
         return HistoricEmergence(
+            emergence_date=emergence_date, surrounding_parcels=surrounding_parcels
+        )
+
+    def _get_future_emergence(
+        self, latitude: float, longitude: float, radius: int = 1000
+    ) -> Emergence:
+        """Handler for the GET /api/v1/{species}/emergence endpoint.
+        Returns:
+            Emergence: A data model containing the emergence date and surrounding parcels.
+        """
+        # Find surrounding parcels with potatoes:
+        parcel_index = self._parcel_finder_engine.find_nearest_parcel(
+            latitude, longitude
+        )
+        surrounding_parcels = self._parcel_finder_engine.get_surrounding_parcels(
+            parcel_index, {"GEWASGROEP": "Aardappelen"}, radius=radius
+        )
+
+        # Find the emergence date of the Colorado Beetle for the given location:
+        emergence_date = self._coloradobeetle_engine.calculate_future_emergence(
+            self._parcel_finder_engine.get_parcel_geometry_by_index(parcel_index)
+        )
+        return Emergence(
             emergence_date=emergence_date, surrounding_parcels=surrounding_parcels
         )
 
