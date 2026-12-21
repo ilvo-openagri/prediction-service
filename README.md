@@ -8,7 +8,7 @@ It combines Google Earth Engine soil-temperature data, Open-Meteo forecasts, RMI
 
 - Python 3.11 or newer
 - A Google Earth Engine service account with Earth Engine access
-- The parcel and administrative-unit shapefiles included in `lib/`
+- Parcel and administrative-unit shapefiles (see agricultural parcel data below)
 - Internet access for Earth Engine, Open-Meteo, RMI, and GBIF
 
 ## Installation
@@ -42,9 +42,21 @@ FLANDERS_MASK_FILE=lib\vlaanderen\Grensinfo.shp
 SPATIAL_UNIT_SHAPEFILE=lib\administrative_units\LAU_Flanders.shp
 ```
 
-Replace the credential path and email with values for your service account. The parcel, mask, and spatial-unit paths are optional when running from the repository root with the paths above, but the spatial-unit shapefile is required for the region-based heatmap and graph endpoints.
+Replace the credential path and email with values for your service account. The parcel and spatial-unit shapefiles are loaded at startup, so set their paths as shown. The Flanders mask is optional; without it, strict outside-Flanders masking is skipped.
 
 Never commit the credentials JSON or `.env` file.
+
+### Agricultural parcel data
+
+The 2024 parcel `.dbf` and `.shp` files are intentionally not stored in Git. Download the 2024 Landbouwgebruikspercelen dataset from the [Flemish data catalog](https://www.vlaanderen.be/datavindplaats/catalogus/landbouwgebruikspercelen-2024).
+
+Download the complete shapefile package and place its matching `.shp`, `.dbf`, `.shx`, `.prj` and other sidecar files together in:
+
+```text
+lib/parcels/
+```
+
+Set `PARCELS_FILE` to the downloaded `.shp` file. The example configuration above assumes it is named `parcels_2024.shp`. Change the year in the catalog URL to find other years; use matching sidecar files from the same download.
 
 ## Running locally
 
