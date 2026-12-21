@@ -7,6 +7,7 @@ It combines Google Earth Engine soil-temperature data, Open-Meteo forecasts, RMI
 ## Requirements
 
 - Python 3.11 or newer
+- Git LFS, for the included spatial datasets
 - A Google Earth Engine service account with Earth Engine access
 - Parcel and administrative-unit shapefiles (see agricultural parcel data below)
 - Internet access for Earth Engine, Open-Meteo, RMI, and GBIF
@@ -48,15 +49,14 @@ Never commit the credentials JSON or `.env` file.
 
 ### Agricultural parcel data
 
-The 2024 parcel `.dbf` and `.shp` files are intentionally not stored in Git. Download the 2024 Landbouwgebruikspercelen dataset from the [Flemish data catalog](https://www.vlaanderen.be/datavindplaats/catalogus/landbouwgebruikspercelen-2024).
+The 2024 parcel dataset is included in the repository using Git LFS. After installing [Git LFS](https://git-lfs.com/), run the following from the repository root to ensure the spatial datasets are available:
 
-Download the complete shapefile package and place its matching `.shp`, `.dbf`, `.shx`, `.prj` and other sidecar files together in:
-
-```text
-lib/parcels/
+```powershell
+git lfs install
+git lfs pull
 ```
 
-Set `PARCELS_FILE` to the downloaded `.shp` file. The example configuration above assumes it is named `parcels_2024.shp`. Change the year in the catalog URL to find other years; use matching sidecar files from the same download.
+To use parcel data for another year, download the dataset from the [Flemish data catalog](https://www.vlaanderen.be/datavindplaats/catalogus/landbouwgebruikspercelen-2024), changing the year in the URL. Keep the downloaded `.shp`, `.dbf`, `.shx`, `.prj` and other sidecar files together, and set `PARCELS_FILE` to the downloaded `.shp` file.
 
 ## Running locally
 

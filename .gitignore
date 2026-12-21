@@ -4,5 +4,3 @@
 .vscode/
 *.json
 *.tiff
-lib/parcels/parcels_2024.dbf
-lib/parcels/parcels_2024.shp
