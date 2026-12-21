@@ -1,6 +1,7 @@
 """Module to define the HistoricEmergence data model representing historical pest emergence data."""
 
-# Standard library imports
+from typing import Any
+
 from pydantic import BaseModel
 
 # Local imports
@@ -15,7 +16,11 @@ class HistoricEmergence(BaseModel):
 
 
 class Emergence(BaseModel):
-    """Historic emergence model."""
+    """Emergence model."""
 
-    emergence_date: str
-    surrounding_parcels: list[Parcel]
+    adult_emergence_date: str
+    larvae_emergence_date: str
+    potato_area_last_season_ha: float
+    potato_area_ratio_last_season: float
+    surrounding_parcels: list[Parcel] | None = None
+    geojson: dict[str, Any] | None = None

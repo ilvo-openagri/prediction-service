@@ -48,8 +48,8 @@ class Parcel(BaseModel):
             hfdtlt=int(row["HFDTLT"]),
             lblhfdtlt=str(row["LBLHFDTLT"]),
             gewasgroep=str(row["GEWASGROEP"]),
-            pm=int(row["PM"]) if row["PM"] is not None else 0,
-            lblpm=str(row["LBLPM"]) if row["LBLPM"] is not None else "",
+            pm=int(row["PM"]) if pd.notna(row["PM"]) else 0,
+            lblpm=str(row["LBLPM"]) if pd.notna(row["LBLPM"]) else "",
             lengte=float(row["LENGTE"]),
             oppervl=float(row["OPPERVL"]),
         )

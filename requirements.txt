@@ -8,8 +8,10 @@ ipywidgets
 numpy
 openmeteo-requests
 pandas
+rasterio
 requests
 requests-cache
 retry-requests
 shapely
+urllib3==1.26.15
 uvicorn
